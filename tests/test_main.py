@@ -13,8 +13,10 @@ import main
 class MainRegressionTests(unittest.TestCase):
     def test_polling_interval_boundaries(self):
         self.assertEqual(main.polling_interval(0), 20)
-        self.assertEqual(main.polling_interval(60_000), 60)
-        self.assertEqual(main.polling_interval(300_000), 180)
+        self.assertEqual(main.polling_interval(300_000), 60)
+        self.assertEqual(main.polling_interval(900_000), 120)
+        self.assertEqual(main.polling_interval(7_200_000), 180)
+        self.assertEqual(main.polling_interval(259_200_000), 240)
 
     def test_rate_limit_retry_uses_header_and_clamps_negative_values(self):
         retry = SpotifyException(
