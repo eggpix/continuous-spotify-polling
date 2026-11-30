@@ -73,8 +73,8 @@ class PlaybackTracker:
             f"Name: {self.current_event.track.get('name')} | "
             f"Duration: {self.current_event.track.get('duration_ms')} | "
             f"Started At: {self.current_event.started_at} | "
-            f"Playback Start: {self.current_event.playback_start} | "
-            f"Playback End: {playback_end}"
+            f"Playback Start: {int(self.current_event.playback_start)} | "
+            f"Playback End: {int(playback_end)}"
         )
 
         self.current_event = None
