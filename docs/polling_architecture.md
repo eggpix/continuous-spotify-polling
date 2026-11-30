@@ -24,13 +24,17 @@ The table containing playback event history contains the following fields:
 
 ## Polling Interval
 
-One request to the Spotify API occurs once every 20, 60, or 180 seconds as defined by the code. The time interval depends on when a track was last measured to be actively playing. Other user events like playing podcasts or scrubbing a track are not counted toward this calculation. The polling intervals defined in the code are as follows:
+One request to the Spotify API occurs once every 20, 60, 120, 180, or 240 seconds as defined by the code. The time interval depends on when a track was last measured to be actively playing. Other user events like playing podcasts or scrubbing a track are not counted toward this calculation. The polling intervals defined in the code are as follows:
 
 - Recently active — poll every 20 seconds
 
-- Inactive for 60 seconds or more — poll every 60 seconds
+- Inactive for 300 seconds or more (5 minutes) — poll every 60 seconds
 
-- Inactive for 300 seconds or more — poll every 180 seconds
+- Inactive for 900 seconds or more (15 minutes) — poll every 120 seconds
+
+- Inactive for 7,200 seconds or more (2 hours) — poll every 180 seconds
+
+- Inactive for 259,200 seconds or more (3 days) — poll every 240 seconds
 
 In case of a network timeout or connection error, the code will always wait 60 seconds before polling again, regardless of the set polling interval. In the case of a rate limit, the code will wait for the time requested by Spotify, or 60 seconds if no time to retry is returned.
 

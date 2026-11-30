@@ -13,9 +13,11 @@ from spotipy.exceptions import SpotifyException, SpotifyOauthError
 import requests
 
 POLLING_INTERVALS_MS = {
-    0: 20,
-    60_000: 60,
-    300_000: 180,
+    0: 20, # Currently active: 20 seconds
+    300_000: 60, # 5 minutes inactive: 1 minute
+    900_000: 120, # 15 minutes inactive: 2 minutes
+    7_200_000: 180, # 2 hours inactive: 3 minutes
+    259_200_000: 240 # 3 days inactive: 4 minutes
 }
 
 def polling_interval(inactive_ms):
