@@ -136,7 +136,7 @@ class PlaybackTracker:
         )
 
         if user_active:
-            self.get_recent_tracks(sp, db)
+            # self.get_recent_tracks(sp, db)
             self.last_active_wall_clock = time.time()
 
         # If a track is currently playing:
